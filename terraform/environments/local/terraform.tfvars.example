@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars only when you need to override a default.
+# The defaults already target LocalStack on this computer.
+# Do not put real AWS credentials in this file.
+
+name_prefix          = "adlab-local"
+region               = "us-east-1"
+localstack_endpoint  = "http://127.0.0.1:4566"
+execution_target     = "localstack"
+vpc_cidr             = "10.100.0.0/16"
+subnet_cidr          = "10.100.1.0/24"
+availability_zone    = "us-east-1a"
+domain_name          = "ad.empresa.test"
+domain_controller_ip = "10.100.1.10"
+ebs_encrypted        = false
+reserve_dc02_ip      = true
+enable_dc02          = false

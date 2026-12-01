@@ -1,0 +1,38 @@
+# Local AWS API emulator for this lab.
+# The image is pinned to the last LocalStack Community release that starts
+# without an account token. It does not boot Windows or Active Directory.
+name: adlab
+
+services:
+  localstack:
+    image: localstack/localstack:4.14.0
+    platform: linux/arm64
+    container_name: adlab-localstack
+    init: true
+    privileged: false
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      SERVICES: ec2,iam,sts
+      DEBUG: "0"
+      LS_LOG: warn
+      AWS_DEFAULT_REGION: us-east-1
+      EAGER_SERVICE_LOADING: "0"
+      # PERSISTENCE and LOCALSTACK_AUTH_TOKEN are intentionally unset.
+      # Community 4.14 does not provide the paid Cloud Pods persistence feature.
+    mem_limit: 768m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: "no"

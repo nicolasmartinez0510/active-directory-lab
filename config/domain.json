@@ -1,0 +1,16 @@
+{
+  "domainFqdn": "ad.empresa.test",
+  "netbiosName": "EMPRESA",
+  "primaryDomainController": "DC01",
+  "primaryDomainControllerIp": "10.100.1.10",
+  "memberServer": "CLIENT01",
+  "memberServerIp": "10.100.1.20",
+  "memberOrganizationalUnit": "Computers/Testing",
+  "futureDomainController": {
+    "name": "DC02",
+    "ip": "10.100.1.11",
+    "deployed": false
+  },
+  "dnsForwarders": [],
+  "labOnly": true
+}

@@ -1,0 +1,274 @@
+{
+  "passwordPolicy": {
+    "scope": "domain",
+    "minPasswordLength": 14,
+    "complexityEnabled": true,
+    "passwordHistoryCount": 24,
+    "maxPasswordAgeDays": 365,
+    "minPasswordAgeDays": 1,
+    "lockoutThreshold": 5,
+    "lockoutDurationMinutes": 15,
+    "lockoutObservationWindowMinutes": 15,
+    "reversibleEncryptionEnabled": false
+  },
+  "groupPolicies": [
+    {
+      "name": "GPO-SEC-LocalAdministrators",
+      "responsibility": "local-administrators",
+      "status": "shell-pending-validation",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 5},
+      "registry": [],
+      "notes": "Empty GPO reserved for Restricted Groups. Membership is not written until it is validated on Windows Server."
+    },
+    {
+      "name": "GPO-SEC-WindowsDefender",
+      "responsibility": "windows-defender",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 6},
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+          "valueName": "DisableAntiSpyware",
+          "type": "DWord",
+          "value": 0,
+          "reference": "Microsoft Defender policy: Turn off Microsoft Defender Antivirus."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "valueName": "DisableRealtimeMonitoring",
+          "type": "DWord",
+          "value": 0,
+          "reference": "Microsoft Defender policy: Turn off real-time protection."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+          "valueName": "DisableBehaviorMonitoring",
+          "type": "DWord",
+          "value": 0,
+          "reference": "Microsoft Defender policy: Turn off behavior monitoring."
+        }
+      ],
+      "notes": "Keeps Defender and its real-time monitoring enabled. Linked only to the testing OU."
+    },
+    {
+      "name": "GPO-SEC-Firewall",
+      "responsibility": "firewall",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 7},
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+          "valueName": "EnableFirewall",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Firewall policy: turn on the domain profile."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+          "valueName": "DefaultInboundAction",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Firewall policy: block inbound by default."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PrivateProfile",
+          "valueName": "EnableFirewall",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Firewall policy: turn on the private profile."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PrivateProfile",
+          "valueName": "DefaultInboundAction",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Firewall policy: block inbound by default."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile",
+          "valueName": "EnableFirewall",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Firewall policy: turn on the public profile."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\PublicProfile",
+          "valueName": "DefaultInboundAction",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Firewall policy: block inbound by default."
+        }
+      ],
+      "notes": "Enables the firewall and blocks unsolicited inbound traffic. Outbound policy is left at the product default."
+    },
+    {
+      "name": "GPO-SEC-ScreenLock",
+      "responsibility": "screen-lock",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 8},
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "valueName": "InactivityTimeoutSecs",
+          "type": "DWord",
+          "value": 900,
+          "reference": "Microsoft security option: Interactive logon machine inactivity limit."
+        }
+      ],
+      "notes": "Locks an idle session after 900 seconds. This computer policy is applied only in the testing OU."
+    },
+    {
+      "name": "GPO-SEC-USBRestrictions",
+      "responsibility": "usb-restrictions",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 3},
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\RemovableStorageDevices",
+          "valueName": "Deny_All",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft removable storage policy: All Removable Storage classes, Deny all access."
+        }
+      ],
+      "notes": "Denies removable storage in the testing OU. USB-Allowed receives a higher-precedence exception."
+    },
+    {
+      "name": "GPO-SEC-USBAllow",
+      "responsibility": "usb-allow-exception",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 1},
+      "permissions": {
+        "applyGroups": ["USB-Allowed"],
+        "replaceAuthenticatedUsersApply": true
+      },
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\RemovableStorageDevices",
+          "valueName": "Deny_All",
+          "type": "DWord",
+          "value": 0,
+          "reference": "Microsoft removable storage policy: All Removable Storage classes, Deny all access."
+        }
+      ],
+      "notes": "Exception for USB-Allowed. Authenticated Users keep Read permission and do not apply this GPO."
+    },
+    {
+      "name": "GPO-SEC-SoftwareInstallation",
+      "responsibility": "software-installation",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 4},
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer",
+          "valueName": "DisableMSI",
+          "type": "DWord",
+          "value": 1,
+          "reference": "Microsoft Windows Installer policy: DisableWindowsInstaller for non-managed applications."
+        }
+      ],
+      "notes": "Limits Windows Installer to managed applications. This is not an AppLocker or WDAC policy."
+    },
+    {
+      "name": "GPO-SEC-SoftwareInstallationAllow",
+      "responsibility": "software-installation-exception",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 2},
+      "permissions": {
+        "applyGroups": ["Software-Installation-Allowed"],
+        "replaceAuthenticatedUsersApply": true
+      },
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer",
+          "valueName": "DisableMSI",
+          "type": "DWord",
+          "value": 0,
+          "reference": "Microsoft Windows Installer policy: DisableWindowsInstaller."
+        }
+      ],
+      "notes": "Restores Windows Installer for Software-Installation-Allowed with higher link precedence."
+    },
+    {
+      "name": "GPO-SEC-WindowsLAPS",
+      "responsibility": "windows-laps",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": null,
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS",
+          "valueName": "BackupDirectory",
+          "type": "DWord",
+          "value": 2,
+          "reference": "Microsoft Windows LAPS policy: back up the password to Active Directory."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS",
+          "valueName": "PasswordLength",
+          "type": "DWord",
+          "value": 20,
+          "reference": "Microsoft Windows LAPS policy: managed account password length."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\LAPS",
+          "valueName": "PasswordAgeDays",
+          "type": "DWord",
+          "value": 30,
+          "reference": "Microsoft Windows LAPS policy: password age in days."
+        }
+      ],
+      "notes": "Prepared but not linked. Schema update, encryption principal, and a reader group still need Windows validation."
+    },
+    {
+      "name": "GPO-SEC-Audit",
+      "responsibility": "audit",
+      "status": "shell-pending-validation",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 9},
+      "registry": [],
+      "notes": "Empty GPO. Advanced audit policy is not written until a real audit.csv or security template is validated."
+    },
+    {
+      "name": "GPO-SYS-WindowsUpdate",
+      "responsibility": "windows-update",
+      "status": "registry-defined",
+      "enabled": true,
+      "link": {"organizationalUnit": "Computers/Testing", "enabled": true, "order": 10},
+      "registry": [
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "valueName": "NoAutoUpdate",
+          "type": "DWord",
+          "value": 0,
+          "reference": "Microsoft Windows Update policy: Configure Automatic Updates."
+        },
+        {
+          "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "valueName": "AUOptions",
+          "type": "DWord",
+          "value": 3,
+          "reference": "Microsoft Windows Update AUOptions 3 downloads updates and notifies before install."
+        }
+      ],
+      "notes": "Configures automatic download with install notification. A WSUS or internet path is still required."
+    },
+    {
+      "name": "GPO-SEC-BitLocker",
+      "responsibility": "bitlocker",
+      "status": "disabled-pending-design",
+      "enabled": false,
+      "link": null,
+      "registry": [],
+      "notes": "BitLocker stays disabled until recovery keys can be escrowed and a restore test has succeeded."
+    }
+  ]
+}

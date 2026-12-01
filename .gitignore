@@ -1,0 +1,32 @@
+# Local secrets and machine-specific configuration
+.env
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_rsa.pub
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+*_override.tf
+terraform/environments/local/terraform.tfvars
+terraform/environments/aws/terraform.tfvars
+
+# Operational output must stay outside the repository
+*.log
+TestResults/
+testResults.xml
+powershell/tests/results/
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp

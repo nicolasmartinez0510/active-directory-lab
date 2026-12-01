@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lab policies",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["passwordPolicy", "groupPolicies"],
+  "properties": {
+    "passwordPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "minPasswordLength",
+        "complexityEnabled",
+        "passwordHistoryCount",
+        "maxPasswordAgeDays",
+        "minPasswordAgeDays",
+        "lockoutThreshold",
+        "lockoutDurationMinutes",
+        "lockoutObservationWindowMinutes",
+        "reversibleEncryptionEnabled"
+      ],
+      "properties": {
+        "scope": { "type": "string", "enum": ["domain"] },
+        "minPasswordLength": { "type": "integer", "minimum": 14, "maximum": 64 },
+        "complexityEnabled": { "type": "boolean", "enum": [true] },
+        "passwordHistoryCount": { "type": "integer", "minimum": 24, "maximum": 24 },
+        "maxPasswordAgeDays": { "type": "integer", "minimum": 30, "maximum": 365 },
+        "minPasswordAgeDays": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "lockoutThreshold": { "type": "integer", "minimum": 5, "maximum": 10 },
+        "lockoutDurationMinutes": { "type": "integer", "minimum": 15, "maximum": 60 },
+        "lockoutObservationWindowMinutes": { "type": "integer", "minimum": 15, "maximum": 60 },
+        "reversibleEncryptionEnabled": { "type": "boolean", "enum": [false] }
+      }
+    },
+    "groupPolicies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "responsibility", "status", "enabled", "notes"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^GPO-(SEC|SYS)-[A-Za-z0-9]+$" },
+          "responsibility": { "type": "string", "minLength": 3, "maxLength": 80 },
+          "status": {
+            "type": "string",
+            "enum": ["registry-defined", "shell-pending-validation", "disabled-pending-design"]
+          },
+          "enabled": { "type": "boolean" },
+          "notes": { "type": "string", "minLength": 20, "maxLength": 800 },
+          "link": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["organizationalUnit", "enabled", "order"],
+            "properties": {
+              "organizationalUnit": { "type": "string", "enum": ["Computers/Testing"] },
+              "enabled": { "type": "boolean" },
+              "order": { "type": "integer", "minimum": 1, "maximum": 20 }
+            }
+          },
+          "permissions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["applyGroups", "replaceAuthenticatedUsersApply"],
+            "properties": {
+              "applyGroups": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 2, "maxLength": 64 }
+              },
+              "replaceAuthenticatedUsersApply": { "type": "boolean", "enum": [true] }
+            }
+          },
+          "registry": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "valueName", "type", "value", "reference"],
+              "properties": {
+                "key": { "type": "string", "pattern": "^HKLM\\\\SOFTWARE\\\\" },
+                "valueName": { "type": "string", "minLength": 2, "maxLength": 80 },
+                "type": { "type": "string", "enum": ["DWord"] },
+                "value": { "type": "integer", "minimum": 0, "maximum": 86400 },
+                "reference": { "type": "string", "minLength": 10, "maxLength": 240 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

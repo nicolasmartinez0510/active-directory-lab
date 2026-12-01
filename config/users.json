@@ -1,0 +1,60 @@
+{
+  "users": [
+    {
+      "samAccountName": "adm.jmorales",
+      "userPrincipalName": "adm.jmorales@ad.empresa.test",
+      "givenName": "Jordan",
+      "surname": "Morales",
+      "displayName": "Jordan Morales Admin",
+      "description": "Fictitious administrative lab account. It is not a member of Domain Admins.",
+      "organizationalUnit": "Users/Administration",
+      "groups": ["IT-Administrators"],
+      "enabled": true,
+      "changePasswordAtLogon": true,
+      "passwordNeverExpires": false,
+      "accountType": "administrative"
+    },
+    {
+      "samAccountName": "it.afernandez",
+      "userPrincipalName": "it.afernandez@ad.empresa.test",
+      "givenName": "Avery",
+      "surname": "Fernandez",
+      "displayName": "Avery Fernandez",
+      "description": "Fictitious daily IT account, separated from the administrative account.",
+      "organizationalUnit": "Users/IT",
+      "groups": ["Standard-Users", "Software-Installation-Allowed"],
+      "enabled": true,
+      "changePasswordAtLogon": true,
+      "passwordNeverExpires": false,
+      "accountType": "standard"
+    },
+    {
+      "samAccountName": "hr.lbenitez",
+      "userPrincipalName": "hr.lbenitez@ad.empresa.test",
+      "givenName": "Logan",
+      "surname": "Benitez",
+      "displayName": "Logan Benitez",
+      "description": "Fictitious human resources account for directory and policy tests.",
+      "organizationalUnit": "Users/HumanResources",
+      "groups": ["Standard-Users", "HR-Users"],
+      "enabled": true,
+      "changePasswordAtLogon": true,
+      "passwordNeverExpires": false,
+      "accountType": "standard"
+    },
+    {
+      "samAccountName": "mgmt.csolis",
+      "userPrincipalName": "mgmt.csolis@ad.empresa.test",
+      "givenName": "Casey",
+      "surname": "Solis",
+      "displayName": "Casey Solis",
+      "description": "Fictitious management account used to test the USB exception.",
+      "organizationalUnit": "Users/Management",
+      "groups": ["Standard-Users", "Management-Users", "USB-Allowed"],
+      "enabled": true,
+      "changePasswordAtLogon": true,
+      "passwordNeverExpires": false,
+      "accountType": "standard"
+    }
+  ]
+}

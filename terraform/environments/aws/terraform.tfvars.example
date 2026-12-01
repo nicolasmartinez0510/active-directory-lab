@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and replace every placeholder before planning.
+# This file alone cannot deploy anything: allow_real_aws is false and the
+# account id is the LocalStack placeholder rejected by validation.
+
+name_prefix                  = "adlab-aws"
+region                       = "us-east-1"
+aws_profile                  = "adlab"
+expected_account_id          = "000000000000"
+allow_real_aws               = false
+availability_zone            = "us-east-1a"
+domain_name                  = "ad.empresa.test"
+domain_controller_ip         = "10.100.1.10"
+ebs_encrypted                = true
+attach_aws_managed_ssm_policy = true
+reserve_dc02_ip              = true
+enable_dc02                  = false
+https_egress_cidrs           = []

@@ -1,0 +1,17 @@
+{
+  "organizationalUnits": [
+    {"name": "Users", "parent": "", "description": "Accounts for people. Administrative and daily accounts stay separated."},
+    {"name": "Administration", "parent": "Users", "description": "Separate administrative accounts for delegated operators."},
+    {"name": "IT", "parent": "Users", "description": "Daily accounts for the information technology team."},
+    {"name": "HumanResources", "parent": "Users", "description": "Daily accounts for human resources staff."},
+    {"name": "Management", "parent": "Users", "description": "Daily accounts for management staff."},
+    {"name": "Computers", "parent": "", "description": "Workstation and notebook computer accounts."},
+    {"name": "Workstations", "parent": "Computers", "description": "Desktop computers that will be validated after this lab."},
+    {"name": "Notebooks", "parent": "Computers", "description": "Portable computers that will be validated after this lab."},
+    {"name": "Testing", "parent": "Computers", "description": "Initial target for restrictive policies and CLIENT01."},
+    {"name": "Servers", "parent": "", "description": "Member servers that are not policy test clients."},
+    {"name": "SecurityGroups", "parent": "", "description": "Security groups used to scope access and policy exceptions."},
+    {"name": "ServiceAccounts", "parent": "", "description": "Future service accounts. None are created in this stage."},
+    {"name": "DisabledUsers", "parent": "", "description": "Holding area for accounts that have been disabled."}
+  ]
+}

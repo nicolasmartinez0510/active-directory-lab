@@ -1,0 +1,53 @@
+{
+  "groups": [
+    {
+      "name": "IT-Administrators",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Delegated IT administration. This group is not a member of Domain Admins."
+    },
+    {
+      "name": "Standard-Users",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Daily user accounts with no delegated administrative rights."
+    },
+    {
+      "name": "Administration-Users",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Daily accounts for administration staff. Membership starts empty."
+    },
+    {
+      "name": "HR-Users",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Daily accounts for human resources staff."
+    },
+    {
+      "name": "Management-Users",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Daily accounts for management staff."
+    },
+    {
+      "name": "USB-Allowed",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Exception group for the removable storage restriction."
+    },
+    {
+      "name": "Software-Installation-Allowed",
+      "scope": "Global",
+      "category": "Security",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Exception group for the Windows Installer restriction."
+    }
+  ]
+}
