@@ -5,7 +5,14 @@ TERRAFORM ?= terraform
 COMPOSE ?= docker compose
 PWSH ?= pwsh
 
-.PHONY: help setup doctor local-up local-down local-logs local-status local-inspect local-health local-reset local-init local-plan local-apply local-destroy local-outputs fmt validate lint test test-static test-terraform test-powershell test-config test-local-idempotency test-local-drift test-local-lifecycle aws-init aws-plan aws-apply aws-start aws-stop aws-destroy aws-outputs
+.PHONY: help setup doctor local-up local-down local-logs local-status local-inspect local-health local-reset local-init local-plan local-apply local-destroy local-outputs fmt validate lint test test-static test-terraform test-powershell test-config test-local-idempotency test-local-drift test-local-lifecycle aws-init aws-plan aws-apply aws-start aws-stop aws-destroy aws-outputs ad-init ad-status ad-validate ad-plan ad-apply ad-users ad-groups ad-ou ad-computers ad-policies ad-audit ad-reset ad-demo test-ad-functional
+
+ADLAB := $(PWSH) -NoProfile -File "$(ROOT)/powershell/cli/Invoke-ADLab.ps1"
+PROFILE ?= $(ADLAB_PROFILE)
+ADLAB_PROFILE_ARG :=
+ifneq ($(strip $(PROFILE)),)
+ADLAB_PROFILE_ARG := -Profile $(strip $(PROFILE))
+endif
 
 help: ## Muestra los comandos disponibles
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-26s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -139,3 +146,45 @@ aws-destroy: ## Destruye el laboratorio AWS; requiere CONFIRM=aws-destroy y la c
 aws-outputs: ## Muestra las salidas del estado AWS despues de confirmar la cuenta
 	@sh "$(ROOT)/scripts/aws/assert-aws-context.sh" aws-outputs
 	@$(TERRAFORM) -chdir="$(ROOT)/terraform/environments/aws" output
+
+ad-init: ## Inicializa el perfil indicado (PROFILE=base por defecto) sin tocar LocalStack
+	@$(ADLAB) init $(ADLAB_PROFILE_ARG)
+
+ad-status: ## Muestra el perfil activo, sus rutas y los cambios pendientes
+	@$(ADLAB) status $(ADLAB_PROFILE_ARG)
+
+ad-validate: ## Valida el estado deseado del perfil seleccionado
+	@$(ADLAB) validate $(ADLAB_PROFILE_ARG)
+
+ad-plan: ## Calcula el plan de reconciliacion del perfil sin modificarlo
+	@$(ADLAB) plan $(ADLAB_PROFILE_ARG)
+
+ad-apply: ## Aplica el ultimo plan del perfil; las bajas exigen CONFIRM=ad-apply-destructive
+	@CONFIRM="$(CONFIRM)" $(ADLAB) apply $(ADLAB_PROFILE_ARG)
+
+ad-users: ## Lista los usuarios del perfil seleccionado
+	@$(ADLAB) users list $(ADLAB_PROFILE_ARG)
+
+ad-groups: ## Lista los grupos del perfil seleccionado
+	@$(ADLAB) groups list $(ADLAB_PROFILE_ARG)
+
+ad-ou: ## Muestra el arbol de unidades organizativas del perfil seleccionado
+	@$(ADLAB) ou tree $(ADLAB_PROFILE_ARG)
+
+ad-computers: ## Lista los equipos simulados del perfil seleccionado
+	@$(ADLAB) computers list $(ADLAB_PROFILE_ARG)
+
+ad-policies: ## Lista las definiciones de politica del perfil seleccionado
+	@$(ADLAB) policies list $(ADLAB_PROFILE_ARG)
+
+ad-audit: ## Muestra la auditoria del perfil seleccionado
+	@$(ADLAB) audit $(ADLAB_PROFILE_ARG)
+
+ad-reset: ## Vacia solo el perfil seleccionado; requiere CONFIRM=ad-reset
+	@CONFIRM="$(CONFIRM)" $(ADLAB) reset $(ADLAB_PROFILE_ARG)
+
+ad-demo: ## Inicializa el perfil demo en var/adlab-demo sin tocar el perfil base
+	@$(ADLAB) demo -Profile demo
+
+test-ad-functional: ## Ejecuta las pruebas funcionales del directorio simulado
+	@$(PWSH) -NoProfile -Command "Import-Module Pester -RequiredVersion 5.7.1; Invoke-Pester -Path '$(ROOT)/powershell/tests/ADLab.Functional.Tests.ps1' -CI"

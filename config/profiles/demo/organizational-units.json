@@ -1,0 +1,14 @@
+{
+  "organizationalUnits": [
+    {
+      "name": "Development",
+      "parent": "Users",
+      "description": "Fictitious development staff. Accounts stay out of administrative groups."
+    },
+    {
+      "name": "Finance",
+      "parent": "Users",
+      "description": "Fictitious finance staff. Accounts stay out of administrative groups."
+    }
+  ]
+}

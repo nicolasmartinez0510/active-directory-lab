@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2
+
+Añade un directorio simulado administrable desde macOS. No instala Active Directory, no cambia Terraform y no despliega AWS.
+
+- `ADLab.Common` calcula un plan de reconciliación con identificadores estables. `ADLab.Mock` lo aplica sobre JSON local, con bloqueo, integridad y auditoría de la aplicación.
+- `ADLab.Windows` permanece como adaptador de cmdlets. Esta versión no lo ejecuta ni lo certifica.
+- La CLI `powershell/cli/Invoke-ADLab.ps1` y los destinos `make ad-*` operan el directorio sin LocalStack.
+- `config/profiles/demo` agrega la empresa ficticia sin modificar los cuatro usuarios ni los siete grupos de `config/`.
+- `make test-ad-functional` cubre los diez escenarios contra el adaptador simulado.
+- Los comandos `make ad-*` seleccionan `base` (`var/adlab`) o `demo` (`var/adlab-demo`) con `PROFILE` o `ADLAB_PROFILE`. El perfil del comando gana. `ad-status` muestra el perfil y sus rutas. Si falta el estado, `ADLAB_STATE_MISSING` indica la inicialización correspondiente y no crea el directorio.
+
 ## 0.1.1
 
 Estabiliza el laboratorio local sobre LocalStack Community 4.14.0. No añade funciones de Active Directory ni cambia las protecciones del entorno AWS.

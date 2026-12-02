@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Functional simulated computers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["computers"],
+  "properties": {
+    "computers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "class", "organizationalUnit", "description", "enabled"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{0,14}$" },
+          "class": { "type": "string", "enum": ["workstation", "server", "testing"] },
+          "organizationalUnit": { "type": "string", "minLength": 3, "maxLength": 120 },
+          "description": { "type": "string", "minLength": 10, "maxLength": 200 },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
