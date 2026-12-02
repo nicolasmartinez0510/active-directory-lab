@@ -1,0 +1,5 @@
+{
+  "name": "empresa-demo",
+  "description": "Fictitious company overlay merged into a working desired state. It does not replace config/.",
+  "reversible": true
+}

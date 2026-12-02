@@ -12,7 +12,7 @@ Laboratorio reproducible para diseñar un dominio de Active Directory antes de i
 
 ## Arquitectura
 
-En el equipo de desarrollo, Docker ejecuta LocalStack. Terraform habla únicamente con `http://127.0.0.1:4566` y usa credenciales ficticias. Los scripts de Active Directory no se ejecutan dentro de LocalStack: quedan preparados para Windows Server.
+En el equipo de desarrollo, Docker ejecuta LocalStack. Terraform habla únicamente con `http://127.0.0.1:4566` y usa credenciales ficticias. El directorio funcional se prueba con `ADLab.Mock`, un adaptador JSON que no es Active Directory. Los cmdlets reales siguen reservados para Windows Server y esta versión no los ejecuta.
 
 ```mermaid
 flowchart LR
@@ -97,11 +97,22 @@ make test
 
 `make setup` solo copia `.env.example` y el ejemplo de variables locales. No levanta infraestructura. `make local-apply` aprueba el plan automáticamente porque el destino ya quedó forzado a LocalStack en el puerto local. Destruir ese estado pide `CONFIRM=local-destroy`. Si la simulación desaparece y el estado local queda viejo, `CONFIRM=local-reset make local-reset` lo respalda y lo retira solo después de comprobar que la API está vacía.
 
+El directorio simulado no necesita LocalStack. El perfil base y el perfil demo tienen estados separados:
+
+```bash
+make ad-init PROFILE=base
+make ad-status PROFILE=base
+make ad-demo
+make ad-status PROFILE=demo
+```
+
+Sin `PROFILE` ni `ADLAB_PROFILE`, los comandos usan el perfil base. El valor escrito en el comando tiene prioridad sobre la variable. `make ad-demo` prepara `var/adlab-demo` y no modifica el perfil base, `config/` ni Terraform. `CONFIRM=ad-reset make ad-reset PROFILE=demo` vacía solo ese perfil. Una baja definitiva pide además `CONFIRM=ad-apply-destructive`. `make test-ad-functional` ejecuta los escenarios del directorio simulado.
+
 ## Comandos
 
 `make help` es el comando por defecto. Los destinos `local-*` solo usan LocalStack. Los destinos `aws-*` exigen `AWS_PROFILE`, `AWS_REGION` y `EXPECTED_ACCOUNT_ID`, comparan la cuenta con STS y no usan `-auto-approve`. `aws-apply`, `aws-destroy`, `aws-start` y `aws-stop` además piden un valor concreto de `CONFIRM`.
 
-El detalle está en [docs/local-development.md](docs/local-development.md), [docs/local-testing.md](docs/local-testing.md) y [docs/aws-deployment.md](docs/aws-deployment.md). Los límites medidos del simulador están en [docs/localstack-limitations.md](docs/localstack-limitations.md).
+El detalle está en [docs/local-development.md](docs/local-development.md), [docs/local-testing.md](docs/local-testing.md) y [docs/aws-deployment.md](docs/aws-deployment.md). Los límites medidos del simulador están en [docs/localstack-limitations.md](docs/localstack-limitations.md). La administración del directorio simulado está en [docs/ad-management-cli.md](docs/ad-management-cli.md) y sus límites en [docs/ad-mock-limitations.md](docs/ad-mock-limitations.md).
 
 ## Limitaciones de LocalStack
 
@@ -121,7 +132,7 @@ La imagen 4.14.0 no recibe correcciones posteriores. Se acepta ese riesgo para n
 
 `make test` ejecuta `terraform test`, Pester 5.7.1, la validación de configuración y, si Docker está disponible, un apply local seguido de un plan que debe quedar vacío. La idempotencia, el drift, el ciclo de vida y el reset piden una confirmación propia y no entran en ese comando.
 
-Esas pruebas no demuestran creación de dominio, autenticación Kerberos, unión al dominio, replicación ni aplicación real de GPO. Ese alcance está descrito en [docs/testing.md](docs/testing.md) y no debe marcarse como superado hasta ejecutarlo sobre Windows Server.
+`make test-ad-functional` comprueba el adaptador JSON: plan, apply, drift administrado y los escenarios de usuarios, grupos, OU, equipos y políticas declarativas. Esas pruebas no demuestran creación de dominio, autenticación Kerberos, unión al dominio, replicación ni aplicación real de GPO. Ese alcance está descrito en [docs/testing.md](docs/testing.md) y no debe marcarse como superado hasta ejecutarlo sobre Windows Server.
 
 ## Seguridad
 
@@ -133,8 +144,9 @@ Si LocalStack no pasa el healthcheck, o si un plan repite cambios de etiquetas D
 
 ## Roadmap
 
-1. Validar los scripts sobre Windows Server 2022 y registrar los resultados reales.
-2. Completar la recuperación de BitLocker, la auditoría avanzada, los grupos restringidos y el esquema de Windows LAPS.
-3. Elegir y presupuestar endpoints de VPC o una salida controlada antes de habilitar Session Manager.
-4. Añadir DC02 solo después de probar la replicación y las copias de System State.
-5. Trasladar la misma configuración de directorio a servidores propios, sustituyendo Terraform AWS por el procedimiento de [docs/on-premise-deployment.md](docs/on-premise-deployment.md).
+1. Validar los scripts sobre Windows Server 2022 y registrar los resultados reales. El adaptador `ADLab.Windows` sigue sin certificarse.
+2. Reutilizar el plan de `ADLab.Common` desde ese adaptador solo después de esas pruebas.
+3. Completar la recuperación de BitLocker, la auditoría avanzada, los grupos restringidos y el esquema de Windows LAPS.
+4. Elegir y presupuestar endpoints de VPC o una salida controlada antes de habilitar Session Manager.
+5. Añadir DC02 solo después de probar la replicación y las copias de System State.
+6. Trasladar la misma configuración de directorio a servidores propios, sustituyendo Terraform AWS por el procedimiento de [docs/on-premise-deployment.md](docs/on-premise-deployment.md).

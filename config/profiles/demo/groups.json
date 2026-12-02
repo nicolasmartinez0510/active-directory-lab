@@ -1,0 +1,53 @@
+{
+  "groups": [
+    {
+      "name": "Development-Users",
+      "scope": "Global",
+      "category": "Security",
+      "accessModel": "role",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Global role group for fictitious development staff."
+    },
+    {
+      "name": "Finance-Users",
+      "scope": "Global",
+      "category": "Security",
+      "accessModel": "role",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Global role group for fictitious finance staff."
+    },
+    {
+      "name": "IT-Support",
+      "scope": "Global",
+      "category": "Security",
+      "accessModel": "role",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Global role group for fictitious IT support. It is not an administrative group."
+    },
+    {
+      "name": "SVC-Backup",
+      "scope": "Global",
+      "category": "Security",
+      "accessModel": "none",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Non-administrative group for the fictitious backup service account."
+    },
+    {
+      "name": "DL-Dev-FileShare",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "accessModel": "resource",
+      "organizationalUnit": "SecurityGroups",
+      "members": ["Development-Users"],
+      "description": "Resource group that models AGDLP access to a fictitious development share."
+    },
+    {
+      "name": "DG-Company-News",
+      "scope": "Global",
+      "category": "Distribution",
+      "accessModel": "none",
+      "organizationalUnit": "SecurityGroups",
+      "description": "Distribution list for fictitious company announcements. It grants no access."
+    }
+  ]
+}

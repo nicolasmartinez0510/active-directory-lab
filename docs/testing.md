@@ -20,6 +20,12 @@ Pester 5.7.1 cubre el plan válido, el orden de las unidades, la separación de 
 
 `make test-config` ejecuta la misma validación de esquema e invariantes fuera de Pester. Los cmdlets de Active Directory se sustituyen: macOS no tiene esos módulos.
 
+## Directorio simulado
+
+`make test-ad-functional` ejecuta Pester contra `ADLab.Mock` en directorios temporales. No abre LocalStack, no llama a AWS y no modifica `config/`. Cubre la validación, el plan determinista, el apply idempotente, los diez escenarios funcionales, la persistencia en otro proceso, el plan obsoleto, la baja confirmada, el objeto no administrado, el estado corrupto y el reset del directorio simulado.
+
+Un resultado verde demuestra el adaptador JSON. No demuestra Kerberos, unión al dominio ni aplicación de GPO. Esos límites están en [ad-mock-limitations.md](ad-mock-limitations.md) y el procedimiento en [ad-functional-testing.md](ad-functional-testing.md).
+
 ## Integración real, todavía no ejecutada
 
 Sobre Windows Server 2022 hay que probar y registrar, por separado:

@@ -543,3 +543,9 @@ function Get-ADLabDirectoryPlan {
     }
     return $result.Plan
 }
+
+. (Join-Path $PSScriptRoot 'src/Profile.ps1')
+. (Join-Path $PSScriptRoot 'src/Canonical.ps1')
+. (Join-Path $PSScriptRoot 'src/DesiredModel.ps1')
+. (Join-Path $PSScriptRoot 'src/Reconciliation.ps1')
+. (Join-Path $PSScriptRoot 'src/DesiredChanges.ps1')

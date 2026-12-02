@@ -19,6 +19,9 @@ override.tf
 terraform/environments/local/terraform.tfvars
 terraform/environments/aws/terraform.tfvars
 
+# Simulated directory, backups, and audit log
+var/
+
 # Operational output must stay outside the repository
 *.log
 TestResults/

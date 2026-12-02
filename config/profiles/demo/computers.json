@@ -1,0 +1,32 @@
+{
+  "computers": [
+    {
+      "name": "WS-FIN-01",
+      "class": "workstation",
+      "organizationalUnit": "Computers/Workstations",
+      "description": "Fictitious finance workstation. The object is simulated and is not domain joined.",
+      "enabled": true
+    },
+    {
+      "name": "NB-MGMT-01",
+      "class": "workstation",
+      "organizationalUnit": "Computers/Notebooks",
+      "description": "Fictitious management notebook. The object is simulated and is not domain joined.",
+      "enabled": true
+    },
+    {
+      "name": "SRV-FILE-01",
+      "class": "server",
+      "organizationalUnit": "Servers",
+      "description": "Fictitious file server. The object is simulated and is not domain joined.",
+      "enabled": true
+    },
+    {
+      "name": "LAB-TEST-02",
+      "class": "testing",
+      "organizationalUnit": "Computers/Testing",
+      "description": "Fictitious testing computer. The object is simulated and is not domain joined.",
+      "enabled": true
+    }
+  ]
+}

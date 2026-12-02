@@ -1,6 +1,6 @@
 # Arquitectura
 
-El laboratorio separa tres planos. LocalStack simula las APIs de red, IAM y EC2. Terraform describe esa infraestructura y la reutiliza, con otras protecciones, para un futuro despliegue en AWS. PowerShell describe el dominio y solo tiene sentido sobre Windows Server real.
+El laboratorio separa la infraestructura simulada del directorio. LocalStack simula las APIs de red, IAM y EC2. Terraform describe esa infraestructura y la reutiliza, con otras protecciones, para un futuro despliegue en AWS. El plano funcional de Active Directory tiene dos adaptadores: `ADLab.Mock` persiste un directorio JSON en macOS y `ADLab.Windows` conserva los cmdlets para un Windows Server que esta versión no ejecuta.
 
 ## Entorno local
 
@@ -96,3 +96,18 @@ CLIENT01 se une, cuando el script se ejecute en Windows, a `Computers/Testing`. 
 | Estado | `terraform/environments/local/terraform.tfstate` | Estado separado en `environments/aws` |
 
 La tabla de rutas principal que crea la VPC solo contiene la ruta local de la VPC. La subred usa la tabla privada administrada por Terraform, también sin ruta `0.0.0.0/0`.
+
+## Plano funcional
+
+`ADLab.Common` valida el estado deseado, compara identificadores estables y calcula un plan. No importa cmdlets de Active Directory. `ADLab.Mock` aplica ese plan sobre el perfil elegido (`var/adlab` o `var/adlab-demo`) o sobre un directorio temporal de pruebas. El estado deseado, el estado simulado, el estado de Terraform y LocalStack no se sustituyen entre sí.
+
+```mermaid
+flowchart LR
+  desired["JSON deseado"] --> plan["Plan de reconciliacion"]
+  current["state.json simulado"] --> plan
+  plan --> apply["Apply autorizado"]
+  apply --> current
+  apply --> audit["audit.jsonl"]
+```
+
+Los objetos usan identificadores estables (`user:adm.jmorales`, `ou:users/it`). El distinguished name es un atributo calculado: un cambio de OU mueve el mismo identificador. La consulta de políticas recorre la cadena de OU ancestros y marca `appliedOnWindows` en falso. El detalle del modelo, de la CLI y de los límites está en [ad-data-model.md](ad-data-model.md), [ad-management-cli.md](ad-management-cli.md) y [ad-mock-limitations.md](ad-mock-limitations.md).
