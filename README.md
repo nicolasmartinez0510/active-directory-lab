@@ -112,7 +112,7 @@ Sin `PROFILE` ni `ADLAB_PROFILE`, los comandos usan el perfil base. El valor esc
 
 `make help` es el comando por defecto. Los destinos `local-*` solo usan LocalStack. Los destinos `aws-*` exigen `AWS_PROFILE`, `AWS_REGION` y `EXPECTED_ACCOUNT_ID`, comparan la cuenta con STS y no usan `-auto-approve`. `aws-apply`, `aws-destroy`, `aws-start` y `aws-stop` además piden un valor concreto de `CONFIRM`.
 
-El detalle está en [docs/local-development.md](docs/local-development.md), [docs/local-testing.md](docs/local-testing.md) y [docs/aws-deployment.md](docs/aws-deployment.md). Los límites medidos del simulador están en [docs/localstack-limitations.md](docs/localstack-limitations.md). La administración del directorio simulado está en [docs/ad-management-cli.md](docs/ad-management-cli.md) y sus límites en [docs/ad-mock-limitations.md](docs/ad-mock-limitations.md).
+El detalle está en [docs/local-development.md](docs/local-development.md), [docs/local-testing.md](docs/local-testing.md) y [docs/aws-deployment.md](docs/aws-deployment.md). Para dejar solo el contenedor de LocalStack en un NAS, el procedimiento está en [docs/synology-container-manager.md](docs/synology-container-manager.md). Los límites medidos del simulador están en [docs/localstack-limitations.md](docs/localstack-limitations.md). La administración del directorio simulado está en [docs/ad-management-cli.md](docs/ad-management-cli.md) y sus límites en [docs/ad-mock-limitations.md](docs/ad-mock-limitations.md).
 
 ## Limitaciones de LocalStack
 

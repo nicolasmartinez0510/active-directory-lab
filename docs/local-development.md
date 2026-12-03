@@ -59,3 +59,7 @@ make lint
 ```
 
 `pwsh` en este equipo debe ejecutarse fuera del sandbox del editor: dentro de él el proceso aborta por instrucciones de CPU. `make` ya lo invoca en el sistema. Los módulos `ActiveDirectory` y `GroupPolicy` no están disponibles en macOS; las pruebas sustituyen esos cmdlets.
+
+## LocalStack en un Synology
+
+Container Manager puede hospedar el mismo contenedor, con Terraform todavía en el equipo de desarrollo y un túnel SSH hacia `127.0.0.1:4566`. Ese montaje no usa `make local-up`. El procedimiento está en [synology-container-manager.md](synology-container-manager.md).
